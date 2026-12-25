@@ -243,7 +243,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+    
     const TEACHER_EMAIL = atob("c2h1YmgyMDA4dHJpcGF0aGlAZ21haWwuY29t");
 
     const firebaseConfig = {
@@ -260,7 +261,11 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
-
+    initializeAppCheck(app, {
+  provider: new ReCaptchaEnterpriseProvider('6Le5slAuAAAAAM8qlqc17mruAGF5xVUV2zlZwxvZ'),
+  isTokenAutoRefreshEnabled: true
+});
+    
     getRedirectResult(auth).catch((err) => alert("Login Error: " + err.message));
 
     let currentUser = null;
